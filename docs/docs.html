@@ -32,6 +32,7 @@
           <li><a href="#extensions">Extensions</a></li>
           <li><a href="#app-lists">App lists</a></li>
           <li><a href="#takeovers">Takeovers</a></li>
+          <li><a href="#behavior">Behavior</a></li>
           <li><a href="#appearance">Appearance</a></li>
         </ol>
       </li>
@@ -48,7 +49,7 @@
 
   <main id="main" class="doc">
     <h1>Choose With docs</h1>
-    <p class="intro">Choose With becomes the default app for the file extensions you pick. Opening one of those files shows a menu at your pointer with every app that can open it.</p>
+    <p class="intro">Choose With is basically a more advanced version of the Mac's <strong>Open With</strong> menu. It becomes the default app for the file extensions you pick, and opening one of those files shows a menu at your pointer with every app that can open it.</p>
 
     <section id="install">
       <h2>Install</h2>
@@ -119,6 +120,12 @@
       </ul>
       <div class="note"><strong>Limit</strong><span>If an app re-claims the same extension 3 times within an hour, Choose With stops and leaves it to you, so the two apps don't fight.</span></div>
 
+      <h3 id="behavior">Behavior</h3>
+      <ul>
+        <li><strong>Start at login</strong> keeps the menu instant after a restart. Choose With runs in the background without a Dock icon.</li>
+        <li><strong>Take extensions back if another app claims them.</strong> See <a href="#takeovers">Takeovers</a>.</li>
+      </ul>
+
       <h3 id="appearance">Appearance</h3>
       <p>Show or hide the menu bar icon, the splash screen, and Help when opening Choose With.</p>
     </section>
@@ -135,7 +142,7 @@
 
     <section id="sync">
       <h2>Sync across Macs</h2>
-      <p>Turn on <strong>Sync through iCloud Drive</strong> in Settings on each Mac, and your extensions, app lists and settings stay the same on all of them.</p>
+      <p>Sync is optional. Turn on <strong>Sync through iCloud Drive</strong> in Settings on each Mac, and your extensions, app lists and settings stay the same on all of them.</p>
       <ul>
         <li>When you turn it on and iCloud Drive already has settings, you choose: use them, or replace them with this Mac's.</li>
         <li>Changes from another Mac are applied within about a minute, with a notification.</li>
@@ -162,7 +169,7 @@
       <h2>Command line</h2>
       <p>Everything in Settings is also available from the terminal, and a running copy of the app picks up changes right away. Homebrew puts <code>choosewith</code> on your PATH; otherwise use the app's own binary:</p>
       <div class="cmd"><pre>/Applications/ChooseWith.app/Contents/MacOS/ChooseWith --help</pre></div>
-      <p>Apps can be given by bundle ID or by name, in any letter case.</p>
+      <p>Apps can be given by bundle ID or by name, in any letter case. <code>choosewith --help</code> lists every option.</p>
 
       <h3>Extensions</h3>
       <table class="opts">
