@@ -225,6 +225,15 @@ comes from `CFBundleShortVersionString` in `Info.plist`.
 Tests app-list merging, settings files and sync. They use their own preferences and
 temporary folders, so they never touch your settings or iCloud Drive.
 
+## Stats
+
+A daily workflow (`.github/workflows/stats.yml`) saves download counts, stars and
+repo traffic to the [`stats` branch](https://github.com/tombigel/ChooseWith/tree/stats)
+([summary](https://github.com/tombigel/ChooseWith/blob/stats/SUMMARY.md)). Each
+release also has a `-homebrew.zip` copy that the cask downloads, so Homebrew
+installs are counted apart from direct downloads. Traffic needs a `STATS_TOKEN`
+secret; the branch's README explains it.
+
 ## Demo GIF and preview image
 
 The README's demo is recorded from the website's animation. With the site served

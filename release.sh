@@ -54,6 +54,10 @@ spctl --assess --type execute "$APP" || die "Gatekeeper rejected the app"
 rm -rf "$CHECK"
 SHA=$(shasum -a 256 "$ZIP" | cut -d' ' -f1)
 print "Verified $ZIP\nSHA-256 $SHA"
+# The same file under a second name for the Homebrew cask, so GitHub's download
+# counts tell Homebrew installs apart from direct downloads.
+BREW_ZIP="dist/ChooseWith-$VERSION-homebrew.zip"
+cp "$ZIP" "$BREW_ZIP"
 
 if (( DRY_RUN )); then
   git checkout -- Info.plist
@@ -70,8 +74,8 @@ BODY="$NOTES
 ### Install
 \`brew upgrade --cask choose-with\`, or download **ChooseWith-$VERSION.zip** below, unzip, and move **ChooseWith.app** to Applications. Signed with a Developer ID and notarized by Apple. Requires macOS 13 or later.
 
-SHA-256: \`$SHA\`"
-gh release create "v$VERSION" "$ZIP" --repo "$REPO" --title "Choose With $VERSION" --notes "$BODY"
+SHA-256: \`$SHA\` (\`ChooseWith-$VERSION-homebrew.zip\` is the same file, for Homebrew installs.)"
+gh release create "v$VERSION" "$ZIP" "$BREW_ZIP" --repo "$REPO" --title "Choose With $VERSION" --notes "$BODY"
 
 # --- Update the Homebrew cask.
 TAPDIR=$(mktemp -d)

@@ -1,0 +1,39 @@
+# Collects download counts, stars and traffic once a day into the "stats" branch
+# (GitHub keeps traffic for only 14 days). See SUMMARY.md on that branch.
+name: Collect stats
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: stats
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: stats
+          path: stats-data
+      - name: Collect
+        run: python3 -I tools/collect-stats.py stats-data
+        env:
+          REPO: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ github.token }}
+          # Optional: a fine-grained token with Administration: read-only on this
+          # repo, for views, clones and referrers.
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
+      - name: Save
+        working-directory: stats-data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -q -m "Stats $(date -u +%F)"
+          git push -q origin HEAD:stats
