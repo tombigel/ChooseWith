@@ -36,6 +36,7 @@
         </ol>
       </li>
       <li><a href="#menu-bar">Menu bar icon</a></li>
+      <li><a href="#sync">Sync across Macs</a></li>
       <li><a href="#export-import">Export and import</a></li>
       <li><a href="#command-line">Command line</a></li>
       <li><a href="#updating">Updating</a></li>
@@ -132,13 +133,27 @@
       <p>When the icon is hidden, open the app again to get back to Settings.</p>
     </section>
 
+    <section id="sync">
+      <h2>Sync across Macs</h2>
+      <p>Turn on <strong>Sync through iCloud Drive</strong> in Settings on each Mac, and your extensions, app lists and settings stay the same on all of them.</p>
+      <ul>
+        <li>When you turn it on and iCloud Drive already has settings, you choose: use them, or replace them with this Mac's.</li>
+        <li>Changes from another Mac are applied within about a minute, with a notification.</li>
+        <li>If two Macs change settings before syncing, the newer change wins.</li>
+        <li>The file is <code>iCloud Drive/Choose With/Choose With Settings.json</code>, the same format as Export, and it's validated like an import.</li>
+      </ul>
+      <div class="note warn"><strong>Careful</strong><span>A change on any Mac applies to all of them, including a mistake like removing an extension. Before replacing settings, Choose With saves a backup (the last 10, under <strong>Backups</strong> in Settings). Bring one back with <strong>Import…</strong>.</span></div>
+      <h3>Apps on some Macs only</h3>
+      <p>Each extension has one app list for all your Macs. A Mac uses the apps it has, in that order: if the first app isn't installed there, the next one comes first. When you edit the list on a Mac that doesn't have some apps, they keep their place for your other Macs.</p>
+    </section>
+
     <section id="export-import">
       <h2>Export and import</h2>
       <p>Move your setup to another Mac, keep it with your dotfiles, or put it in iCloud Drive.</p>
       <ul>
         <li><strong>Export…</strong> in Settings saves your extensions, app lists and settings as JSON. The file is named with the Mac and the date, like <code>Choose With Settings - Studio Mac - 2026-11-25.json</code>, and records the same in an <code>info</code> entry, with the app version.</li>
         <li><strong>Import…</strong> shows where and when the file was exported and exactly what will change, before applying anything. It replaces this Mac's setup with the file's.</li>
-        <li>Per-Mac things aren't included: Start at login, which app each extension goes back to, and take-back history.</li>
+        <li>Per-Mac things aren't included (or synced): Start at login, which app each extension goes back to, take-back history, and whether sync is on.</li>
       </ul>
       <div class="note"><strong>Safe to import</strong><span>An imported file is treated as untrusted: only regular files up to 1&nbsp;MB are read, every extension and app ID is validated, and nothing in it is ever run.</span></div>
     </section>
@@ -198,6 +213,19 @@
       <div class="cmd"><pre>choosewith --export ~/Desktop</pre></div>
       <div class="cmd"><pre>choosewith --import settings.json --dry-run</pre></div>
 
+      <h3>Sync</h3>
+      <table class="opts">
+        <thead><tr><th scope="col">Option</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>--sync on</code></td><td>Sync through iCloud Drive. If iCloud Drive already has different settings, it shows what would change and asks you to add <code>--keep</code>.</td></tr>
+          <tr><td><code>--sync on --keep icloud|this-mac</code></td><td>Use the settings in iCloud Drive, or replace them with this Mac's.</td></tr>
+          <tr><td><code>--sync now</code></td><td>Sync right away.</td></tr>
+          <tr><td><code>--sync status</code></td><td>The file's location and the last sync.</td></tr>
+          <tr><td><code>--sync off</code></td><td>Stop syncing this Mac. The file stays in iCloud Drive.</td></tr>
+        </tbody>
+      </table>
+      <div class="cmd"><pre>choosewith --sync on</pre></div>
+
       <h3>Settings</h3>
       <table class="opts">
         <thead><tr><th scope="col">Option</th><th scope="col">What it does</th></tr></thead>
@@ -229,7 +257,7 @@
 
     <section id="privacy">
       <h2>Privacy</h2>
-      <p>Choose With makes no network connections and collects nothing. Its settings are stored locally in <code>~/Library/Preferences/com.tombigel.ChooseWith.plist</code>. The only links it opens are the website, GitHub and bug-report links you click.</p>
+      <p>Choose With makes no network connections and collects nothing. Its settings are stored locally in <code>~/Library/Preferences/com.tombigel.ChooseWith.plist</code>. With sync on, a copy is kept in your own iCloud Drive, which macOS syncs. The only links it opens are the website, GitHub and bug-report links you click.</p>
     </section>
 
     <section id="build">

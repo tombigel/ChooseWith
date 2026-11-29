@@ -1,18 +1,22 @@
-// macOS notifications for automatic take-backs. Quiet (no sound), grouped, and
-// only after the user turns on "Take extensions back", which is when permission
-// is requested.
+// macOS notifications for automatic take-backs and for settings synced from
+// another Mac. Quiet (no sound) and grouped. Permission is requested when the user
+// turns on "Take extensions back" or sync, which is when they're needed.
 
 import Foundation
 import UserNotifications
 
 enum Notifier {
+    /// Notifications need the app bundle (not a bare test binary).
+    private static var canNotify: Bool { Bundle.main.bundleIdentifier != nil }
+
     static func requestPermission() {
+        guard canNotify else { return }
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert]) { _, _ in }
     }
 
     /// One notification per check, however many extensions were taken back.
     static func tookBack(_ items: [(ext: String, app: String)]) {
-        guard let first = items.first else { return }
+        guard canNotify, let first = items.first else { return }
         let content = UNMutableNotificationContent()
         if items.count == 1 {
             content.title = "Took back ." + first.ext
@@ -24,6 +28,16 @@ enum Notifier {
         content.threadIdentifier = "take-back"
         let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)
         UNUserNotificationCenter.current().add(request)
+    }
+
+    /// Settings arrived from another Mac through iCloud Drive and were applied.
+    static func synced(from computer: String?, changes: [String]) {
+        guard canNotify, !changes.isEmpty else { return }
+        let content = UNMutableNotificationContent()
+        content.title = "Settings updated" + (computer.map { " from " + $0 } ?? " from iCloud Drive")
+        content.body = changes.prefix(3).joined(separator: "\n") + (changes.count > 3 ? "\n…" : "")
+        content.threadIdentifier = "sync"
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil))
     }
 
     /// "14:02" today, otherwise a short date and time.

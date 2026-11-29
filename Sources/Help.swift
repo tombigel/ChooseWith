@@ -95,6 +95,7 @@ struct HelpView: View {
                 tip("arrow.uturn.backward", "Removing an extension gives it back to the app that opened it before.")
                 tip("arrow.uturn.left.circle", "If another app makes itself the default for one of your extensions, the menu bar icon turns orange. Take it back from there or Settings, or turn on **Take extensions back** to do it automatically.")
                 tip("square.and.arrow.up", "Moving to another Mac? **Export…** in Settings saves your setup to a file, and **Import…** loads it.")
+                tip("icloud", "Several Macs? Turn on **Sync through iCloud Drive** in Settings on each. A change on one applies to all, so replaced settings are backed up. Apps a Mac doesn’t have are skipped there.")
                 tip("hand.raised", "Apps, folders, disks, aliases and links can’t be added, so opening them always works as usual.")
                 tip("menubar.rectangle", "Choose With runs in the background. Turn on **Start at login** so the menu is always instant.")
             }

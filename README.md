@@ -78,7 +78,8 @@ skip the first step, macOS picks another app for those extensions on its own.
 ## Privacy
 
 Choose With makes no network connections and collects nothing. Its settings are stored
-locally in `~/Library/Preferences/com.tombigel.ChooseWith.plist`. The only links it
+locally in `~/Library/Preferences/com.tombigel.ChooseWith.plist`. With sync on, a
+copy is kept in your own iCloud Drive, which macOS syncs. The only links it
 opens are the website, GitHub and bug-report links you click.
 
 ## Settings
@@ -111,6 +112,27 @@ or choose **Choose With Settings…** at the bottom of any menu.
 - Show or hide the menu bar icon, the splash screen, and Help when opening Choose
   With.
 
+**Sync**
+- **Sync through iCloud Drive** keeps your extensions, app lists and settings the
+  same on every Mac where it's on. Turn it on in Settings on each Mac; if iCloud
+  Drive already has settings, you choose whether to use them or this Mac's.
+- A change on any Mac applies to all of them, including mistakes like removing an
+  extension. Before Choose With replaces settings, on either side, it saves a backup
+  to `~/Library/Application Support/Choose With/Backups` (the last 10). Bring one
+  back with **Import…**.
+- The file is `iCloud Drive/Choose With/Choose With Settings.json`, the same format
+  as Export. It's read and validated like an import, and changes from another Mac
+  are applied within about a minute, with a notification.
+- If two Macs change settings before syncing, the newer change wins and the other
+  is backed up.
+
+**Apps on some Macs only**
+- Each extension has one app list for all your Macs. A Mac uses the apps it has, in
+  that order, so if the first app isn't installed there, the next one comes first.
+- Apps from your other Macs keep their place when you edit the list on a Mac that
+  doesn't have them. The app list shows how many there are, and `choosewith --list`
+  shows them.
+
 **Export / Import**
 - **Export…** saves your extensions, app lists and settings to a JSON file you can
   keep with your dotfiles, put in iCloud Drive, or import on another Mac. The file
@@ -120,8 +142,8 @@ or choose **Choose With Settings…** at the bottom of any menu.
 - **Import…** shows where and when the file was exported and exactly what will
   change before applying anything. It replaces
   this Mac's setup with the file's.
-- Per-Mac things aren't included: Start at login, which app each extension goes back
-  to, and take-back history.
+- Per-Mac things aren't included (or synced): Start at login, which app each
+  extension goes back to, take-back history, and whether sync is on.
 - An imported file is treated as untrusted: only regular files up to 1 MB are read,
   and every extension and app ID is validated. Nothing in it is ever run.
 
@@ -162,6 +184,11 @@ choosewith --export ~/Desktop         # a folder: named with the Mac and date
 choosewith --import settings.json --dry-run   # show what would change
 choosewith --import settings.json     # apply it
 
+choosewith --sync on                  # sync through iCloud Drive
+choosewith --sync on --keep icloud    # ...using the settings already there
+choosewith --sync status              # file location and last sync
+choosewith --sync off
+
 choosewith --login on                 # start at login
 choosewith --menubar off              # hide the menu bar icon
 choosewith --splash off               # no splash screen
@@ -188,6 +215,15 @@ NOTARIZE=1 ./build.sh
 
 which writes `dist/ChooseWith-<version>.zip` and prints its SHA-256. The version
 comes from `CFBundleShortVersionString` in `Info.plist`.
+
+## Tests
+
+```bash
+./Tests/run.sh
+```
+
+Tests app-list merging, settings files and sync. They use their own preferences and
+temporary folders, so they never touch your settings or iCloud Drive.
 
 ## Demo GIF and preview image
 

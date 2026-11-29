@@ -2,6 +2,16 @@
 
 All notable changes to Choose With. Versions follow [Semantic Versioning](https://semver.org).
 
+## Unreleased
+
+- Sync through iCloud Drive: one switch in Settings keeps extensions, app lists and
+  settings the same on every Mac where it's on. Turning it on warns that changes
+  apply everywhere; settings it replaces are backed up (the last 10) so they can be
+  brought back with Import. Also `choosewith --sync on|off|now|status`.
+- Apps that aren't installed on a Mac are skipped there, so the next app in the list
+  comes first. Editing an app list on that Mac keeps them in place for the others.
+- Tests in the repo: `./Tests/run.sh`.
+
 ## 1.1.0 — 2026-11-25
 
 - Exported settings files are named with the Mac's name and the date, and record

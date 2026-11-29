@@ -46,9 +46,55 @@ enum AppLists {
         Set(defaults.stringArray(forKey: hiddenKey(ext)) ?? [])
     }
 
-    static func save(_ ext: String, order: [String], hidden: Set<String>) {
+    /// Saves an extension's app list. With `keepMissing` (the default), apps in the
+    /// saved list that aren't installed on this Mac (from another Mac, through sync
+    /// or import) keep their place and hidden state, since this Mac can't see them
+    /// to reorder them. Import passes false: its list replaces this one as is.
+    static func save(_ ext: String, order: [String], hidden: Set<String>, keepMissing: Bool = true) {
+        var order = order, hidden = hidden
+        if keepMissing {
+            let installed = Set(apps(forExtension: ext).map(key))
+            order = merge(saved: storedOrder(ext) ?? [], edited: order, installed: installed)
+            hidden.formUnion(self.hidden(ext).filter { !installed.contains($0) })
+        }
         defaults.set(order, forKey: orderKey(ext))
         defaults.set(Array(hidden).sorted(), forKey: hiddenKey(ext))
+    }
+
+    static func storedOrder(_ ext: String) -> [String]? {
+        defaults.stringArray(forKey: orderKey(ext))
+    }
+
+    /// Apps in this extension's saved list that aren't installed on this Mac.
+    static func missing(_ ext: String) -> [String] {
+        let installed = Set(apps(forExtension: ext).map(key))
+        var seen = Set<String>()
+        return ((storedOrder(ext) ?? []) + hidden(ext).sorted()).filter { !installed.contains($0) && seen.insert($0).inserted }
+    }
+
+    /// The edited order (installed apps only) with the saved list's missing apps put
+    /// back: each stays right after the installed app it followed before, or at the
+    /// top if nothing installed came before it.
+    ///
+    ///   saved [Bambu*, Orca, Snap], edited [Snap, Orca]  →  [Bambu*, Snap, Orca]
+    static func merge(saved: [String], edited: [String], installed: Set<String>) -> [String] {
+        let editedSet = Set(edited)
+        var after: [String: [String]] = [:]     // installed app → missing apps that followed it
+        var top: [String] = []
+        var anchor: String?
+        for id in saved {
+            if installed.contains(id) || editedSet.contains(id) {
+                anchor = id
+            } else if let a = anchor, editedSet.contains(a) {
+                after[a, default: []].append(id)
+            } else {
+                top.append(id)
+            }
+        }
+        var result = top
+        for id in edited { result.append(id); result += after[id] ?? [] }
+        var seen = Set<String>()
+        return result.filter { seen.insert($0).inserted }
     }
 
     static func reset(_ ext: String) {

@@ -30,6 +30,14 @@ Export / Import (to move your setup between Macs)
   --import file [--dry-run]      replace this Mac's setup with the file's;
                                  --dry-run only shows what would change
 
+Sync through iCloud Drive (the same settings on every Mac where it's on)
+  --sync on [--keep icloud|this-mac]
+                                 turn it on; if iCloud Drive already has different
+                                 settings, --keep says which to use
+  --sync off                     stop syncing this Mac (the file in iCloud stays)
+  --sync now                     sync right away
+  --sync status                  the file's location and the last sync
+
 Settings
   --login on|off                 start at login
   --menubar on|off               menu bar icon
@@ -81,6 +89,7 @@ private func printList(_ ext: String) {
         print(String(format: "%2d  ", i + 1) + AppLists.name(app) + "\t" + AppLists.key(app))
     }
     for app in hidden { print("  -  " + AppLists.name(app) + "\t" + AppLists.key(app) + "\t(hidden)") }
+    for id in AppLists.missing(ext) { print("  ·  " + id + "\t(not on this Mac; kept for your other Macs)") }
     if !AppLists.isCustomized(ext) { print("(default order; last-used app goes first)") }
 }
 
@@ -136,6 +145,7 @@ func runCLI(_ args: [String]) -> Int32? {
         print("menubar        \(Prefs.showMenuBarIcon ? "on" : "off")")
         print("splash         \(Prefs.showSplash ? "on" : "off")")
         print("help-on-launch \(Prefs.showHelpOnLaunch ? "on" : "off")")
+        print("sync           \(Sync.isEnabled ? "on · " + Sync.statusText : "off")")
         return 0
 
     case "--list":
@@ -221,11 +231,74 @@ func runCLI(_ args: [String]) -> Int32? {
         guard let on = onOff(rest, cmd, now: Prefs.showHelpOnLaunch) else { return 2 }
         Prefs.showHelpOnLaunch = on; print("help-on-launch " + (on ? "on" : "off")); code = 0
 
+    case "--sync":
+        code = runSync(rest)
+
     default:
         print("unknown option \(cmd)\n\n" + cliUsage); return 2
     }
+    // A running copy of the app syncs the change itself; otherwise sync it here.
+    if Sync.isEnabled, cmd != "--sync", !appIsRunning() { Sync.check() }
     // Tell a running copy of the app to pick up the change.
     UserDefaults.standard.synchronize()
     DistributedNotificationCenter.default().postNotificationName(cliChangedNotice, object: nil, userInfo: nil, deliverImmediately: true)
     return code
+}
+
+private func appIsRunning() -> Bool {
+    NSRunningApplication.runningApplications(withBundleIdentifier: selfBundleID)
+        .contains { $0.processIdentifier != ProcessInfo.processInfo.processIdentifier }
+}
+
+private func runSync(_ rest: [String]) -> Int32 {
+    switch rest.first {
+    case "on":
+        guard Sync.isAvailable else { print("✗ iCloud Drive isn’t turned on for this Mac (System Settings › Apple Account › iCloud)."); return 1 }
+        var keep: Sync.Source?
+        if let i = rest.firstIndex(of: "--keep") {
+            switch rest.dropFirst(i + 1).first {
+            case "icloud": keep = .iCloud
+            case "this-mac": keep = .thisMac
+            default: print("usage: --sync on [--keep icloud|this-mac]"); return 2
+            }
+        }
+        switch Sync.remoteState() {
+        case .none:
+            keep = .thisMac
+        case .same:
+            keep = .iCloud
+        case .unreadable(let why):
+            guard keep == .thisMac else {
+                print("✗ The settings in iCloud Drive can’t be used: \(why)\nRun with --keep this-mac to replace them (they’re backed up first).")
+                return 1
+            }
+        case .different(let config, let changes):
+            guard keep != nil else {
+                print("iCloud Drive already has different settings" + (ConfigIO.origin(config).map { " (" + $0 + ")" } ?? "") + ".")
+                print("Using them would:"); changes.forEach { print("  • " + $0) }
+                print("Run again with --keep icloud to use them, or --keep this-mac to replace them with this Mac’s.")
+                return 1
+            }
+        }
+        if let err = Sync.enable(keep: keep!) { print("✗ " + err); return 1 }
+        Notifier.requestPermission()
+        print("sync on: " + Sync.file.path)
+        print("Changes on any Mac with sync on now apply to all of them. Backups: " + Sync.backupsFolder.path)
+        return 0
+    case "off":
+        Sync.disable(); print("sync off (the file in iCloud Drive stays)"); return 0
+    case "now":
+        guard Sync.isEnabled else { print("Sync is off. Turn it on with --sync on."); return 1 }
+        Sync.check()
+        print(Sync.statusText); return Sync.lastError == nil ? 0 : 1
+    case "status", nil:
+        print("sync     " + (Sync.isEnabled ? "on" : "off"))
+        print("file     " + Sync.file.path)
+        print("backups  " + Sync.backupsFolder.path)
+        if Sync.isEnabled { print("last     " + Sync.statusText) }
+        if !Sync.isAvailable { print("iCloud Drive isn’t turned on for this Mac.") }
+        return 0
+    default:
+        print("usage: --sync on|off|now|status"); return 2
+    }
 }

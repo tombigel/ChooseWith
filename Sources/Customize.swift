@@ -20,9 +20,12 @@ final class CustomizeModel: ObservableObject {
 
     let ext: String
     @Published var items: [Item] = []
+    /// Apps in the saved list that aren't installed here (from another Mac).
+    let missingCount: Int
 
     init(ext: String) {
         self.ext = ext
+        missingCount = AppLists.missing(ext).count
         load()
         // Re-sync when the user comes back from installing or deleting apps.
         observer = NotificationCenter.default.addObserver(forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
@@ -104,8 +107,11 @@ final class CustomizeModel: ObservableObject {
     }
 
     func save() {
+        // Apps from other Macs in the saved list keep it customized, so it isn't
+        // reset on their behalf.
         let isDefault = items.allSatisfy(\.shown)
             && items.map(\.id) == AppLists.apps(forExtension: ext).map(AppLists.key)
+            && AppLists.missing(ext).isEmpty
         if isDefault {
             AppLists.reset(ext)   // back to default: "last used first" applies again
         } else {
@@ -137,6 +143,15 @@ struct CustomizeView: View {
 
             Text(verbatim: "\(model.shownCount) of \(model.items.count) apps in the menu. Your order replaces “last used first” for .\(model.ext).")
                 .font(.callout).foregroundStyle(.secondary)
+            if model.missingCount > 0 {
+                Label {
+                    Text(verbatim: model.missingCount == 1
+                         ? "1 more app in this list isn’t installed on this Mac. It keeps its place for your other Macs."
+                         : "\(model.missingCount) more apps in this list aren’t installed on this Mac. They keep their place for your other Macs.")
+                } icon: { Image(systemName: "laptopcomputer.and.arrow.down") }
+                    .font(.callout).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
 
             HStack {
                 Button("Show All") { model.setAll(shown: true) }

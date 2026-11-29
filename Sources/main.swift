@@ -29,6 +29,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         NSApp.mainMenu = makeMainMenu()
         menuBar = MenuBarController { [weak self] in self?.showSettings() }
         TakeoverGuard.shared.start()
+        SyncWatcher.shared.start()
         // Changes made from the command line while the app is running.
         DistributedNotificationCenter.default().addObserver(forName: cliChangedNotice, object: nil, queue: .main) { _ in
             NotificationCenter.default.post(name: .owpPrefsChanged, object: nil)

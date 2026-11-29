@@ -237,7 +237,7 @@ enum ConfigIO {
         for ext in config.extensions {
             if let entry = config.apps?[ext] {
                 // Order may name apps not installed here; they slot in if installed later.
-                AppLists.save(ext, order: entry.order ?? [], hidden: Set(entry.hidden ?? []))
+                AppLists.save(ext, order: entry.order ?? [], hidden: Set(entry.hidden ?? []), keepMissing: false)
             } else {
                 AppLists.reset(ext)
             }

@@ -29,6 +29,10 @@ final class SettingsModel: ObservableObject {
             self?.takeBack = Prefs.takeBackExtensions
             self?.reload()
         }
+        NotificationCenter.default.addObserver(forName: Sync.changedNotice, object: nil, queue: .main) { [weak self] _ in
+            self?.syncOn = Sync.isEnabled
+            self?.syncStatus = Sync.statusText
+        }
         NotificationCenter.default.addObserver(forName: .owpCustomizeExtension, object: nil, queue: .main) { [weak self] note in
             self?.customizeRequest = note.object as? String
         }
@@ -44,6 +48,8 @@ final class SettingsModel: ObservableObject {
     @Published var customizeRequest: String?
     @Published var showSplash = Prefs.showSplash
     @Published var showHelpOnLaunch = Prefs.showHelpOnLaunch
+    @Published var syncOn = Sync.isEnabled
+    @Published var syncStatus = Sync.statusText
 
     func setLaunchAtLogin(_ on: Bool) {
         message = LoginItem.set(on)
@@ -53,6 +59,68 @@ final class SettingsModel: ObservableObject {
     func setShowMenuBarIcon(_ on: Bool) {
         Prefs.showMenuBarIcon = on
         message = on ? "Menu bar icon shown." : "Menu bar icon hidden. Open the app again to get back here."
+    }
+
+    // MARK: Sync
+
+    func setSync(_ on: Bool) {
+        guard on else {
+            Sync.disable()
+            message = "Sync is off. The settings file stays in iCloud Drive."
+            reload()
+            return
+        }
+        guard Sync.isAvailable else {
+            message = "Turn on iCloud Drive in System Settings first."
+            reload()
+            return
+        }
+        let warn = NSAlert()
+        warn.alertStyle = .warning
+        warn.messageText = "Sync settings through iCloud Drive?"
+        warn.informativeText = "Your extensions, app lists and settings will be the same on every Mac where sync is on.\n\nA change on any of them applies to all of them, including a mistake like removing an extension or hiding an app. Choose With backs up the settings it replaces, so you can bring them back with Import."
+        warn.addButton(withTitle: "Turn On Sync")
+        warn.addButton(withTitle: "Cancel")
+        guard warn.runModal() == .alertFirstButtonReturn else { reload(); return }
+
+        var keep = Sync.Source.thisMac
+        switch Sync.remoteState() {
+        case .none:
+            keep = .thisMac
+        case .same:
+            keep = .iCloud
+        case .unreadable(let why):
+            let alert = NSAlert()
+            alert.alertStyle = .warning
+            alert.messageText = "The settings in iCloud Drive can’t be used"
+            alert.informativeText = why + "\n\nReplace them with this Mac’s settings? The current file is backed up first."
+            alert.addButton(withTitle: "Replace")
+            alert.addButton(withTitle: "Cancel")
+            guard alert.runModal() == .alertFirstButtonReturn else { reload(); return }
+            keep = .thisMac
+        case .different(let config, let changes):
+            let alert = NSAlert()
+            alert.messageText = "iCloud Drive already has Choose With settings"
+            alert.informativeText = (ConfigIO.origin(config).map { $0 + ".\n\n" } ?? "")
+                + "Use them on this Mac? That will:\n" + changes.map { "• " + $0 }.joined(separator: "\n")
+                + "\n\nOr replace them with this Mac’s settings. Either way, what’s replaced is backed up."
+            alert.addButton(withTitle: "Use iCloud Settings")
+            alert.addButton(withTitle: "Use This Mac’s")
+            alert.addButton(withTitle: "Cancel")
+            switch alert.runModal() {
+            case .alertFirstButtonReturn: keep = .iCloud
+            case .alertSecondButtonReturn: keep = .thisMac
+            default: reload(); return
+            }
+        }
+        if let err = Sync.enable(keep: keep) {
+            message = err
+        } else {
+            Notifier.requestPermission()
+            message = keep == .iCloud ? "Sync is on. Using the settings from iCloud Drive." : "Sync is on."
+        }
+        reload()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in self?.reload() }
     }
 
     // MARK: Export / Import
@@ -107,6 +175,8 @@ final class SettingsModel: ObservableObject {
     func reload() {
         launchAtLogin = LoginItem.isEnabled
         showMenuBarIcon = Prefs.showMenuBarIcon
+        syncOn = Sync.isEnabled
+        syncStatus = Sync.statusText
         rows = Registry.tracked.map { ext in
             let handler = Registry.currentHandler(forExtension: ext)
             var summary: String? = nil
@@ -161,6 +231,7 @@ struct SettingsView: View {
             Form {
                 extensionsSection
                 behaviorSection
+                syncSection
                 openingSection
             }
             .formStyle(.grouped)
@@ -252,6 +323,41 @@ struct SettingsView: View {
                 Text("Take extensions back if another app claims them")
                 Text("Apps can make themselves the default for a file type. When this is off, Choose With warns you in the menu bar and here instead.")
             }
+        }
+    }
+
+    var syncSection: some View {   // internal for render checks
+        Section {
+            Toggle(isOn: Binding(get: { model.syncOn }, set: { model.setSync($0) })) {
+                Text("Sync through iCloud Drive")
+                Text("Keep your extensions, app lists and settings the same on every Mac where this is on. Apps a Mac doesn’t have are skipped there, and the next app in the list comes first.")
+            }
+            .disabled(!Sync.isAvailable && !model.syncOn)
+            if model.syncOn {
+                Label {
+                    Text("A change on any of your Macs applies to all of them, including removing an extension. Replaced settings are backed up.")
+                } icon: {
+                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+                }
+                HStack {
+                    Text(verbatim: model.syncStatus)
+                        .foregroundStyle(Sync.lastError == nil ? Color.secondary : Color.orange)
+                        .lineLimit(2)
+                    Spacer()
+                    Button("Show File") { NSWorkspace.shared.activateFileViewerSelecting([Sync.file]) }
+                        .help("Show the settings file in iCloud Drive")
+                    Button("Backups") {
+                        try? FileManager.default.createDirectory(at: Sync.backupsFolder, withIntermediateDirectories: true)
+                        NSWorkspace.shared.open(Sync.backupsFolder)
+                    }
+                    .help("Settings replaced by sync. Bring one back with Import…")
+                }
+            } else if !Sync.isAvailable {
+                Text("Turn on iCloud Drive in System Settings to use this.")
+                    .foregroundStyle(.secondary)
+            }
+        } header: {
+            Text("Sync")
         }
     }
 
