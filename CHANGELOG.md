@@ -2,7 +2,7 @@
 
 All notable changes to Choose With. Versions follow [Semantic Versioning](https://semver.org).
 
-## Unreleased
+## 1.2.0 — 2026-11-29
 
 - Sync through iCloud Drive: one switch in Settings keeps extensions, app lists and
   settings the same on every Mac where it's on. Turning it on warns that changes
