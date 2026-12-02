@@ -107,7 +107,7 @@ or updated. Choose With watches for this.
 ## Menu bar icon
 
 Shows your active extensions (the full list in a submenu; click one to customize
-it), and has Settings, How it works?, About, GitHub, Report a Bug, Start at Login,
+it), and has Settings, Help (the docs), About, GitHub, Report a Bug, Start at Login,
 Hide Menu Bar Icon and Quit. When another app has taken an extension, the icon turns
 orange and the menu offers **Take Back**. When the icon is hidden, open the app
 again to get back to Settings.

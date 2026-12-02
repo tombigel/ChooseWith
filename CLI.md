@@ -101,5 +101,5 @@ them itself.
 | `--login on\|off` | Start at login. |
 | `--menubar on\|off` | Menu bar icon. |
 | `--splash on\|off` | Splash screen when opening Choose With. |
-| `--help-on-launch on\|off` | Help window when opening Choose With. |
+| `--help-on-launch on\|off` | The welcome window when opening Choose With. |
 | `--help` | List every option. |

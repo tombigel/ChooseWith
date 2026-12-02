@@ -196,7 +196,7 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         menu.addItem(.separator())
         menu.addItem(makeItem("Settings…", #selector(openSettings), key: ","))
         menu.addItem(.separator())
-        menu.addItem(makeItem("How it works?", #selector(openHelp)))
+        menu.addItem(makeItem("Help", #selector(openHelp)))
         menu.addItem(makeItem("About", #selector(openAbout)))
         menu.addItem(makeItem("GitHub", #selector(openRepo)))
         menu.addItem(makeItem("Report a Bug…", #selector(reportBug)))
@@ -249,7 +249,8 @@ final class MenuBarController: NSObject, NSMenuDelegate {
     @objc private func openRepo() { Credits.openRepo() }
     @objc private func reportBug() { Credits.reportBug() }
 
-    @objc private func openHelp() { NotificationCenter.default.post(name: .owpShowHelp, object: nil) }
+    /// The docs on the website (the welcome window is in the Help menu).
+    @objc private func openHelp() { Credits.openDocs() }
 
     @objc private func toggleLogin() { LoginItem.set(!LoginItem.isEnabled) }
 

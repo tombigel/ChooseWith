@@ -1,4 +1,6 @@
-// Help window: a short explanation of what the app does and how to use it.
+// Help: the full docs are on the website (Help ▸ Choose With Help opens them). The app
+// keeps a welcome window (how it works, tips; shown when opening the app) and a
+// Keyboard Shortcuts window, as Repeat & Crop does.
 
 import AppKit
 import SwiftUI
@@ -9,9 +11,17 @@ enum Credits {
     static let website = URL(string: "https://tombigel.com")!
     static let repo = URL(string: "https://github.com/tombigel/ChooseWith")!
     static let bugReport = URL(string: "https://github.com/tombigel/ChooseWith/issues/new?template=bug_report.yml")!
+    static let featureRequest = URL(string: "https://github.com/tombigel/ChooseWith/issues/new?template=feature_request.yml")!
+    static let homePage = URL(string: "https://tombigel.github.io/ChooseWith/")!
+    static let releaseNotes = URL(string: "https://github.com/tombigel/ChooseWith/releases")!
+    /// The docs on the website, at a section (`docs.html#sync`) or the top.
+    static func docs(_ section: String? = nil) -> URL {
+        URL(string: "https://tombigel.github.io/ChooseWith/docs.html" + (section.map { "#" + $0 } ?? ""))!
+    }
 
     static func openRepo() { NSWorkspace.shared.open(repo) }
     static func reportBug() { NSWorkspace.shared.open(bugReport) }
+    static func openDocs(_ section: String? = nil) { NSWorkspace.shared.open(docs(section)) }
     static var version: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0.0"
     }
@@ -118,6 +128,8 @@ struct HelpView: View {
             // buttons line up when the two windows sit side by side.
             HStack(alignment: .center) {
                 HStack(spacing: 4) {
+                    Link("Docs", destination: Credits.docs())
+                    Text("·").foregroundStyle(.secondary)
                     Link(Credits.websiteName, destination: Credits.website)
                     Text("·").foregroundStyle(.secondary)
                     Link("GitHub", destination: Credits.repo)
@@ -183,10 +195,63 @@ final class HelpWindowController: NSWindowController {
             contentRect: NSRect(x: 0, y: 0, width: 460, height: 520),
             styleMask: [.titled, .closable],
             backing: .buffered, defer: false)
-        window.title = "Choose With Help"
+        window.title = "Welcome to Choose With"
         window.isReleasedWhenClosed = false
         self.init(window: window)
         window.contentView = NSHostingView(rootView: HelpView { [weak window] in window?.close() })
+        window.setContentSize(window.contentView!.fittingSize)
+        window.center()
+    }
+
+    func show() {
+        showWindow(nil)
+        window?.makeKeyAndOrderFront(nil)
+    }
+}
+
+/// Help ▸ Keyboard Shortcuts: the menu's keys and the app's own shortcuts.
+struct ShortcutsView: View {
+    private let groups: [(String, [(String, String)])] = [
+        ("In the menu", [("Return", "Open the first app"), ("1 – 9", "Open the first nine apps"), ("Esc", "Close the menu")]),
+        ("In the app", [("⌘,", "Settings"), ("⌘?", "Choose With Help (the docs, in your browser)"), ("⌘/", "Keyboard Shortcuts"), ("⌘W", "Close the window")]),
+    ]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            ForEach(groups, id: \.0) { title, rows in
+                Text(title).font(.headline).padding(.top, 4).accessibilityAddTraits(.isHeader)
+                Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 5) {
+                    ForEach(rows, id: \.0) { keys, action in
+                        GridRow {
+                            Text(keys).foregroundStyle(.secondary).monospacedDigit().frame(width: 64, alignment: .leading)
+                            Text(action)
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
+                }
+                .padding(.leading, 4)
+            }
+            Divider().padding(.top, 6)
+            HStack(spacing: 4) {
+                Link("Docs", destination: Credits.docs())
+                Text("·").foregroundStyle(.secondary)
+                Link("Report a bug", destination: Credits.bugReport)
+            }
+            .font(.callout)
+        }
+        .padding(24)
+        .frame(width: 400, alignment: .leading)
+    }
+}
+
+final class ShortcutsWindowController: NSWindowController {
+    convenience init() {
+        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 400, height: 300),
+                              styleMask: [.titled, .closable], backing: .buffered, defer: false)
+        window.title = "Keyboard Shortcuts"
+        window.isReleasedWhenClosed = false
+        self.init(window: window)
+        window.contentView = NSHostingView(rootView: ShortcutsView())
         window.setContentSize(window.contentView!.fittingSize)
         window.center()
     }

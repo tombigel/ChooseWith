@@ -247,13 +247,13 @@ struct SettingsView: View {
                 }
                 Spacer()
                 Button {
-                    NotificationCenter.default.post(name: .owpShowHelp, object: nil)
+                    Credits.openDocs()
                 } label: {
                     Image(systemName: "questionmark")
                 }
                 .buttonStyle(.bordered)
                 .clipShape(Circle())
-                .help("How Choose With works")
+                .help("Choose With Help (opens the docs in your browser)")
                 .accessibilityLabel("Help")
             }
             .frame(height: WindowSize.footerHeight)
@@ -369,7 +369,7 @@ struct SettingsView: View {
             Toggle("Show splash screen when opening Choose With", isOn: Binding(
                 get: { model.showSplash },
                 set: { Prefs.showSplash = $0 }))
-            Toggle("Show Help when opening Choose With", isOn: Binding(
+            Toggle("Show the welcome window when opening Choose With", isOn: Binding(
                 get: { model.showHelpOnLaunch },
                 set: { Prefs.showHelpOnLaunch = $0 }))
         } header: {

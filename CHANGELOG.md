@@ -2,6 +2,14 @@
 
 All notable changes to Choose With. Versions follow [Semantic Versioning](https://semver.org).
 
+## Unreleased
+
+- Help opens the docs on the website: Help ▸ Choose With Help (⌘?), Help in the menu
+  bar icon's menu, and the ? in Settings. The welcome window (how it works, tips) is
+  still shown when opening the app, and is in Help ▸ Welcome to Choose With.
+- Help ▸ Keyboard Shortcuts (⌘/): the menu's keys and the app's shortcuts.
+- Help menu: Home Page, Release Notes and Suggest a Feature… beside GitHub and Report a Bug….
+
 ## 1.2.0 — 2026-11-29
 
 - Sync through iCloud Drive: one switch in Settings keeps extensions, app lists and

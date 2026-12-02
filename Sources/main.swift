@@ -23,6 +23,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
     private var settings: SettingsWindowController?
     private var menuBar: MenuBarController?
     private var help: HelpWindowController?
+    private var shortcuts: ShortcutsWindowController?
     private var splash: SplashController?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -78,6 +79,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
     @objc func showAbout() { Credits.showAboutPanel() }
     @objc func openRepo() { Credits.openRepo() }
     @objc func reportBug() { Credits.reportBug() }
+    @objc func suggestFeature() { NSWorkspace.shared.open(Credits.featureRequest) }
+    @objc func openDocs() { Credits.openDocs() }
+    @objc func openHomePage() { NSWorkspace.shared.open(Credits.homePage) }
+    @objc func openReleaseNotes() { NSWorkspace.shared.open(Credits.releaseNotes) }
+    @objc func showShortcuts() {
+        if shortcuts == nil { shortcuts = ShortcutsWindowController() }
+        shortcuts?.show()
+        NSApp.activate(ignoringOtherApps: true)
+    }
 
     @objc func showHelp() {
         if help == nil {
@@ -145,10 +155,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
 
         let helpItem = NSMenuItem()
         let helpMenu = NSMenu(title: "Help")
-        helpMenu.addItem(withTitle: "Choose With Help", action: #selector(showHelp), keyEquivalent: "?").target = self
+        // The family's Help menu (as in Repeat & Crop): docs on the website, shortcuts in the app.
+        helpMenu.addItem(withTitle: "Choose With Help", action: #selector(openDocs), keyEquivalent: "?").target = self
+        helpMenu.addItem(withTitle: "Keyboard Shortcuts", action: #selector(showShortcuts), keyEquivalent: "/").target = self
+        helpMenu.addItem(withTitle: "Welcome to Choose With", action: #selector(showHelp), keyEquivalent: "").target = self
         helpMenu.addItem(.separator())
+        helpMenu.addItem(withTitle: "Choose With Home Page", action: #selector(openHomePage), keyEquivalent: "").target = self
+        helpMenu.addItem(withTitle: "Release Notes", action: #selector(openReleaseNotes), keyEquivalent: "").target = self
         helpMenu.addItem(withTitle: "GitHub", action: #selector(openRepo), keyEquivalent: "").target = self
+        helpMenu.addItem(.separator())
         helpMenu.addItem(withTitle: "Report a Bug…", action: #selector(reportBug), keyEquivalent: "").target = self
+        helpMenu.addItem(withTitle: "Suggest a Feature…", action: #selector(suggestFeature), keyEquivalent: "").target = self
         helpItem.submenu = helpMenu
         main.addItem(helpItem)
         NSApp.helpMenu = helpMenu

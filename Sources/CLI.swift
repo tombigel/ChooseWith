@@ -42,7 +42,7 @@ Settings
   --login on|off                 start at login
   --menubar on|off               menu bar icon
   --splash on|off                splash screen when opening Choose With
-  --help-on-launch on|off        Help window when opening Choose With
+  --help-on-launch on|off        the welcome window when opening Choose With
 """
 
 /// Name of the cross-process notice the CLI sends so a running copy of the app
