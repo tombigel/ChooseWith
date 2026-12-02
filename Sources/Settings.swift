@@ -253,7 +253,7 @@ struct SettingsView: View {
                 }
                 .buttonStyle(.bordered)
                 .clipShape(Circle())
-                .help("Choose With Help (opens the docs in your browser)")
+                .help("Help Docs Site (⌘?)")
                 .accessibilityLabel("Help")
             }
             .frame(height: WindowSize.footerHeight)
