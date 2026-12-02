@@ -218,7 +218,7 @@ enum ConfigIO {
         setting("Turn take back", config.takeBack, now.takeBack)
         setting("Turn the menu bar icon", config.menuBarIcon, now.menuBarIcon)
         setting("Turn the splash screen", config.splash, now.splash)
-        setting("Turn Help when opening", config.helpOnLaunch, now.helpOnLaunch)
+        setting("Turn the welcome window", config.helpOnLaunch, now.helpOnLaunch)
         return lines
     }
 

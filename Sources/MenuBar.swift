@@ -32,7 +32,7 @@ enum Prefs {
         set { setFlag("takeBackExtensions", newValue) }
     }
 
-    /// Help window after the splash when the app is opened directly. On by default.
+    /// The welcome window after the splash when the app is opened directly. On by default.
     static var showHelpOnLaunch: Bool {
         get { flag("showHelpOnLaunch") }
         set { setFlag("showHelpOnLaunch", newValue) }

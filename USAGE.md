@@ -52,8 +52,8 @@ The **pencil** next to an extension opens its app list.
 
 ### Appearance
 
-- Show or hide the menu bar icon, the splash screen, and Help when opening Choose
-  With.
+- Show or hide the menu bar icon, the splash screen, and the welcome window when
+  opening Choose With.
 
 ## Takeovers
 
