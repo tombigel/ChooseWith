@@ -2,7 +2,7 @@
 
 All notable changes to Choose With. Versions follow [Semantic Versioning](https://semver.org).
 
-## Unreleased
+## 1.3.0 — 2026-12-03
 
 - Help opens the docs on the website: Help ▸ Choose With Help (⌘?), Help in the menu
   bar icon's menu, and the ? in Settings. The welcome window (how it works, tips) is
