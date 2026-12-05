@@ -2,7 +2,7 @@
 
 **Don't just open with. Choose with.**
 
-[Website and docs](https://tombigel.github.io/ChooseWith/)
+[Website and docs](https://choose.tombigel.com/)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/demo-dark.gif">
