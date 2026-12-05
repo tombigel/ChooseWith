@@ -12,11 +12,11 @@ enum Credits {
     static let repo = URL(string: "https://github.com/tombigel/ChooseWith")!
     static let bugReport = URL(string: "https://github.com/tombigel/ChooseWith/issues/new?template=bug_report.yml")!
     static let featureRequest = URL(string: "https://github.com/tombigel/ChooseWith/issues/new?template=feature_request.yml")!
-    static let homePage = URL(string: "https://tombigel.github.io/ChooseWith/")!
+    static let homePage = URL(string: "https://choose.tombigel.com/")!
     static let releaseNotes = URL(string: "https://github.com/tombigel/ChooseWith/releases")!
     /// The docs on the website, at a section (`docs.html#sync`) or the top.
     static func docs(_ section: String? = nil) -> URL {
-        URL(string: "https://tombigel.github.io/ChooseWith/docs.html" + (section.map { "#" + $0 } ?? ""))!
+        URL(string: "https://choose.tombigel.com/docs.html" + (section.map { "#" + $0 } ?? ""))!
     }
 
     static func openRepo() { NSWorkspace.shared.open(repo) }
