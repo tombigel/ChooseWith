@@ -2,6 +2,11 @@
 
 All notable changes to Choose With. Versions follow [Semantic Versioning](https://semver.org).
 
+## 1.3.1 — 2026-12-05
+
+- The website moved to [choose.tombigel.com](https://choose.tombigel.com/): Help,
+  Home Page and the docs links in the app open it there.
+
 ## 1.3.0 — 2026-12-03
 
 - Help opens the docs on the website: Help ▸ Choose With Help (⌘?), Help in the menu
