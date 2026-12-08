@@ -1,10 +1,10 @@
-# Choose With stats — 2026-12-07
+# Choose With stats — 2026-12-08
 
 | | |
 |---|---|
-| Downloads, all releases | **23** |
+| Downloads, all releases | **32** |
 | · direct (website / GitHub) | 15 |
-| · Homebrew | 8 |
+| · Homebrew | 17 |
 | Stars · forks · watchers | 1 · 0 · 0 |
 
 Homebrew's official list needs 75 stars, or 30 forks or watchers.
@@ -13,7 +13,7 @@ Homebrew's official list needs 75 stars, or 30 forks or watchers.
 
 | Release | Direct | Homebrew |
 |---|---|---|
-| v1.3.1 | 1 | 5 |
+| v1.3.1 | 1 | 14 |
 | v1.3.0 | 3 | 2 |
 | v1.2.0 | 3 | 1 |
 | v1.1.0 | 4 | 0 |
@@ -23,9 +23,9 @@ Before 1.2.0, Homebrew installs and direct downloads share one file, so they're 
 
 ## Last 14 days
 
-Repo page views: 44 (10 unique visitors)
+Repo page views: 45 (10 unique visitors)
 
 | Referring site | Views | Unique |
 |---|---|---|
-| github.com | 16 | 6 |
+| github.com | 17 | 6 |
 | tombigel.github.io | 2 | 2 |
