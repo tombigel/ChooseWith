@@ -102,13 +102,15 @@ Symbols for its menu bar and settings icons, under Apple's terms for SF Symbols.
 The app icon, the website's styles, scripts and demo are the project's own; the site
 uses system fonts and loads nothing from other sites.
 
-Build-time tools (Swift, Xcode's `actool`, and for the demo GIFs and preview image,
-Google Chrome and ffmpeg) are not shipped. Add any new dependency or asset here and
+The Swift runtime comes with macOS and isn't bundled either, so there are no
+third-party license notices to ship with the app. Build-time tools (Swift, Xcode's
+`actool`, and for the demo GIFs and preview image, Google Chrome and ffmpeg) are not
+shipped. Add any new dependency or asset here and
 on the website's [Acknowledgements](https://choose.tombigel.com/docs.html#acknowledgements)
 when it comes in.
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Security: see [SECURITY.md](SECURITY.md).
+MIT. See [LICENSE](LICENSE); a copy ships inside the app (`Contents/Resources/LICENSE`). Security: see [SECURITY.md](SECURITY.md).
 
 Found a bug? [Report it](https://github.com/tombigel/ChooseWith/issues/new?template=bug_report.yml).

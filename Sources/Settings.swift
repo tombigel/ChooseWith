@@ -340,9 +340,17 @@ struct SettingsView: View {
                     Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
                 }
                 HStack {
-                    Text(verbatim: model.syncStatus)
-                        .foregroundStyle(Sync.lastError == nil ? Color.secondary : Color.orange)
-                        .lineLimit(2)
+                    HStack(alignment: .firstTextBaseline, spacing: 4) {
+                        // A sync error is marked by an orange icon; its text stays readable (WCAG 1.4.3).
+                        if Sync.lastError != nil {
+                            Image(systemName: "exclamationmark.triangle.fill")
+                                .foregroundStyle(.orange)
+                                .accessibilityHidden(true)
+                        }
+                        Text(verbatim: model.syncStatus)
+                            .foregroundStyle(Sync.lastError == nil ? Color.secondary : Color.primary)
+                            .lineLimit(2)
+                    }
                     Spacer()
                     Button("Show File") { NSWorkspace.shared.activateFileViewerSelecting([Sync.file]) }
                         .help("Show the settings file in iCloud Drive")
@@ -414,9 +422,9 @@ struct SettingsView: View {
                 Text(verbatim: "." + row.ext)
                     .font(.system(.body, design: .monospaced))
                 if !row.active {
+                    // Orange icon, regular text: orange text is too faint to read (WCAG 1.4.3).
                     Label { Text(verbatim: "Opens in " + (row.handlerName ?? "no app")) }
-                        icon: { Image(systemName: "exclamationmark.triangle.fill") }
-                        .foregroundStyle(.orange)
+                        icon: { Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange) }
                         .help("Another app became the default for this extension.")
                 }
                 // Secondary details as a readable subtitle, like System Settings.

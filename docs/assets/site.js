@@ -13,20 +13,35 @@ function commandText(pre) {
   return clone.textContent.split('\n').map((l) => l.trimEnd()).filter(Boolean).join('\n');
 }
 
+// One polite live region, so screen readers hear "Copied".
+const status = document.createElement('div');
+status.setAttribute('role', 'status');
+status.className = 'sr-only';
+document.body.appendChild(status);
+const announce = (text) => { status.textContent = ''; setTimeout(() => { status.textContent = text; }, 50); };
+
+// A command block that scrolls sideways can be focused, so it can be scrolled from the keyboard.
+const focusIfScrolls = () => document.querySelectorAll('.cmd pre').forEach((pre) => {
+  if (pre.scrollWidth > pre.clientWidth + 1) pre.tabIndex = 0; else pre.removeAttribute('tabindex');
+});
+addEventListener('resize', focusIfScrolls, { passive: true });
+addEventListener('load', focusIfScrolls);
+
 document.querySelectorAll('.cmd').forEach((block) => {
   const pre = block.querySelector('pre');
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'copy';
   btn.innerHTML = copyIcon + '<span>Copy</span>';
-  btn.setAttribute('aria-label', 'Copy command');
   btn.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(commandText(pre));
       btn.classList.add('done');
       btn.innerHTML = doneIcon + '<span>Copied</span>';
+      announce('Copied');
     } catch {
       btn.querySelector('span').textContent = 'Press ⌘C';
+      announce('Selected. Press Command C to copy.');
       const range = document.createRange();
       range.selectNodeContents(pre);
       getSelection().removeAllRanges();
@@ -39,6 +54,7 @@ document.querySelectorAll('.cmd').forEach((block) => {
   });
   block.appendChild(btn);
 });
+focusIfScrolls();
 
 // Docs: highlight the section being read.
 const tocLinks = [...document.querySelectorAll('.toc a[href^="#"]')];
