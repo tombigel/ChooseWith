@@ -94,8 +94,21 @@ locally in `~/Library/Preferences/com.tombigel.ChooseWith.plist`. With sync on, 
 copy is kept in your own iCloud Drive, which macOS syncs. The only links it
 opens are the website, GitHub and bug-report links you click.
 
+## Acknowledgements
+
+Choose With bundles no third-party code, fonts or images. It uses only Apple's system
+frameworks (AppKit, SwiftUI, Foundation and others), which ship with macOS, and SF
+Symbols for its menu bar and settings icons, under Apple's terms for SF Symbols.
+The app icon, the website's styles, scripts and demo are the project's own; the site
+uses system fonts and loads nothing from other sites.
+
+Build-time tools (Swift, Xcode's `actool`, and for the demo GIFs and preview image,
+Google Chrome and ffmpeg) are not shipped. Add any new dependency or asset here and
+on the website's [Acknowledgements](https://choose.tombigel.com/docs.html#acknowledgements)
+when it comes in.
+
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). Security: see [SECURITY.md](SECURITY.md).
 
 Found a bug? [Report it](https://github.com/tombigel/ChooseWith/issues/new?template=bug_report.yml).

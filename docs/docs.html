@@ -43,6 +43,8 @@
       <li><a href="#updating">Updating</a></li>
       <li><a href="#uninstalling">Uninstalling</a></li>
       <li><a href="#privacy">Privacy</a></li>
+      <li><a href="#accessibility">Accessibility</a></li>
+      <li><a href="#acknowledgements">Acknowledgements</a></li>
       <li><a href="#build">Building from source</a></li>
     </ol>
   </nav>
@@ -264,7 +266,31 @@
 
     <section id="privacy">
       <h2>Privacy</h2>
-      <p>Choose With makes no network connections and collects nothing. Its settings are stored locally in <code>~/Library/Preferences/com.tombigel.ChooseWith.plist</code>. With sync on, a copy is kept in your own iCloud Drive, which macOS syncs. The only links it opens are the website, GitHub and bug-report links you click.</p>
+      <p>Choose With is made by Tom Bigelajzen. Questions: <a href="https://github.com/tombigel/ChooseWith/issues/new?template=bug_report.yml">open an issue on GitHub</a>.</p>
+      <ul>
+        <li>Choose With makes no network connections and collects nothing. The only links it opens are the website, GitHub and bug-report links you click.</li>
+        <li>Its settings are stored locally in <code>~/Library/Preferences/com.tombigel.ChooseWith.plist</code>.</li>
+        <li>Sync uses your own iCloud Drive, only if you turn it on. macOS syncs the file; Choose With never sends it anywhere itself.</li>
+        <li>This website has no analytics and no cookies. It's hosted on GitHub Pages, whose servers see your IP address (<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>).</li>
+      </ul>
+      <p>Choose With is free and provided as is, without warranty. Security issues: see <a href="https://github.com/tombigel/ChooseWith/blob/main/SECURITY.md">SECURITY.md</a>, and please don't open a public issue.</p>
+    </section>
+
+    <section id="accessibility">
+      <h2>Accessibility</h2>
+      <p>Choose With aims to meet WCAG 2.1 level AA.</p>
+      <ul>
+        <li><strong>The app:</strong> the menu is a standard macOS menu, so VoiceOver reads it and it works fully from the keyboard (Return, 1–9, arrows, Esc). Settings uses standard macOS controls with VoiceOver labels. App lists can be reordered without dragging, from each app's right-click menu (Move to Top, Up, Down, Bottom). Everything in Settings is also available from the <a href="#command-line">command line</a>. A full VoiceOver review is still to come.</li>
+        <li><strong>This site:</strong> plain, structured pages with a skip link and visible keyboard focus, which follow your light or dark mode and respect Reduce Motion. The demo animation has a pause button, starts paused when Reduce Motion is on, and is described in text.</li>
+      </ul>
+      <p>If something doesn't work for you, <a href="https://github.com/tombigel/ChooseWith/issues/new?template=bug_report.yml">open an issue on GitHub</a> and it will be fixed. Last reviewed 8 Dec 2026.</p>
+    </section>
+
+    <section id="acknowledgements">
+      <h2>Acknowledgements</h2>
+      <p>Choose With bundles no third-party code, fonts or images. It's built only on Apple's system frameworks (AppKit, SwiftUI, Foundation and others), which come with macOS. The menu bar and settings icons are SF Symbols, used in the app under Apple's terms for SF Symbols. The app icon is the project's own.</p>
+      <p>On this website, the text, styles, scripts and demo are the project's own, and the site uses your system's fonts. Nothing is loaded from other sites.</p>
+      <p>The app and this site are MIT licensed (<a href="https://github.com/tombigel/ChooseWith/blob/main/LICENSE">LICENSE</a>). Spotted something missing here? <a href="https://github.com/tombigel/ChooseWith/issues/new?template=bug_report.yml">Let us know</a>.</p>
     </section>
 
     <section id="build">
