@@ -24,6 +24,8 @@ fi
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp Info.plist "$APP/Contents/Info.plist"
+# The MIT license ships inside the app, so every copy carries its notice.
+cp LICENSE "$APP/Contents/Resources/LICENSE"
 # App icon: compiled from the Icon Composer file (Assets.car for macOS 26+, plus
 # AppIcon.icns for older systems).
 xcrun actool Resources/AppIcon.icon --compile "$APP/Contents/Resources" --platform macosx \

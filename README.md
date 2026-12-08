@@ -111,6 +111,6 @@ when it comes in.
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Security: see [SECURITY.md](SECURITY.md).
+MIT. See [LICENSE](LICENSE); a copy ships inside the app (`Contents/Resources/LICENSE`). Security: see [SECURITY.md](SECURITY.md).
 
 Found a bug? [Report it](https://github.com/tombigel/ChooseWith/issues/new?template=bug_report.yml).
