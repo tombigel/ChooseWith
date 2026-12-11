@@ -1,4 +1,4 @@
-# Choose With stats — 2026-12-10
+# Choose With stats — 2026-12-11
 
 | | |
 |---|---|
@@ -23,10 +23,10 @@ Before 1.2.0, Homebrew installs and direct downloads share one file, so they're 
 
 ## Last 14 days
 
-Repo page views: 46 (10 unique visitors)
+Repo page views: 40 (8 unique visitors)
 
 | Referring site | Views | Unique |
 |---|---|---|
-| github.com | 17 | 6 |
-| tombigel.github.io | 2 | 2 |
+| github.com | 14 | 5 |
 | choose.tombigel.com | 1 | 1 |
+| tombigel.github.io | 1 | 1 |
